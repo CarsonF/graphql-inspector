@@ -1,0 +1,79 @@
+{
+  "name": "@graphql-inspector/action",
+  "version": "5.0.8",
+  "description": "GraphQL Inspector functionality for GitHub Actions",
+  "sideEffects": false,
+  "dependencies": {
+    "@actions/core": "1.10.1",
+    "@actions/github": "6.0.0",
+    "@graphql-inspector/commands": "workspace:*",
+    "@graphql-inspector/core": "workspace:*",
+    "dataloader": "2.2.2",
+    "js-yaml": "4.1.0",
+    "probot": "13.2.2",
+    "tslib": "2.6.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "graphql-hive/graphql-inspector",
+    "directory": "packages/action"
+  },
+  "keywords": [
+    "graphql",
+    "graphql-inspector",
+    "tools",
+    "probot",
+    "probot-plugin",
+    "github"
+  ],
+  "author": {
+    "name": "Kamil Kisiela",
+    "email": "kamil.kisiela@gmail.com",
+    "url": "https://github.com/kamilkisiela"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "main": "cjs/index.js",
+  "module": "esm/index.js",
+  "typings": "typings/index.d.ts",
+  "typescript": {
+    "definition": "typings/index.d.ts"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "require": {
+        "types": "./typings/index.d.cts",
+        "default": "./cjs/index.js"
+      },
+      "import": {
+        "types": "./typings/index.d.ts",
+        "default": "./esm/index.js"
+      },
+      "default": {
+        "types": "./typings/index.d.ts",
+        "default": "./esm/index.js"
+      }
+    },
+    "./*": {
+      "require": {
+        "types": "./typings/*.d.cts",
+        "default": "./cjs/*.js"
+      },
+      "import": {
+        "types": "./typings/*.d.ts",
+        "default": "./esm/*.js"
+      },
+      "default": {
+        "types": "./typings/*.d.ts",
+        "default": "./esm/*.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "graphql-inspector-github": "cjs/index.js"
+  }
+}
