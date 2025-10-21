@@ -129,7 +129,13 @@ export async function run() {
 
   const [oldFile, newFile] = await Promise.all([
     endpoint
-      ? printSchemaFromEndpoint(endpoint)
+      ? endpoint.startsWith('file://') ?
+        loadFile({
+          ref: '',
+          path: endpoint.replace('file://', ''),
+          workspace,
+        })
+        : printSchemaFromEndpoint(endpoint)
       : loadFile({
           ref: schemaRef,
           path: schemaPath,
